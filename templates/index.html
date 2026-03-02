@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VedaMini</title>
+  <style>
+    :root {
+      --bg: #e2e8f0;
+      --panel: #f8fafc;
+      --panel-soft: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #64748b;
+      --blue: #3b82f6;
+      --green: #16a34a;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      height: 100%;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: 10px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .status-pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar .field {
+      min-width: 320px;
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      padding: 8px;
+      resize: none;
+      height: 66px;
+      font-size: 13px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      background: #ffffff;
+      padding: 8px 12px;
+      cursor: pointer;
+      height: 36px;
+    }
+
+    button.primary {
+      background: var(--blue);
+      border-color: #2563eb;
+    }
+
+    button.train {
+      background: #f0fdf4;
+      border-color: var(--green);
+      color: #15803d;
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(420px, 1.6fr) 10px minmax(420px, 1fr);
+      gap: 0;
+      min-height: 0;
+    }
+
+    .resizable-panel {
+      min-width: 0;
+    }
+
+    .panel-resize-splitter {
+      width: 10px;
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+      cursor: col-resize;
+      user-select: none;
+      position: relative;
+    }
+
+    .panel-resize-splitter::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 42px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: #94a3b8;
+    }
+
+    .panel-resize-splitter:hover::after,
+    .panel-resize-splitter:focus-visible::after {
+      background: #60a5fa;
+    }
+
+    .panel-resize-splitter:focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: -2px;
+    }
+
+    body.resizing-panels,
+    body.resizing-panels * {
+      cursor: col-resize !important;
+      user-select: none !important;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .chat-wrap {
+      margin-top: 8px;
+      height: calc(100% - 34px);
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f1f5f9;
+      padding: 10px;
+    }
+
+    .msg-row {
+      display: flex;
+      margin-bottom: 10px;
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-row.bot {
+      justify-content: flex-start;
+    }
+
+    .msg-row.info {
+      justify-content: center;
+    }
+
+    .msg-bubble {
+      max-width: 75%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      line-height: 1.35;
+      font-size: 13px;
+    }
+
+    .msg-row.user .msg-bubble {
+      background: var(--blue);
+      border: 1px solid #2563eb;
+      color: #ffffff;
+      border-bottom-right-radius: 3px;
+    }
+
+    .msg-row.bot .msg-bubble {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 3px;
+    }
+
+    .msg-row.info .msg-bubble {
+      max-width: 92%;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #1e40af;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+
+    .log-wrap {
+      margin-top: 8px;
+      height: calc(100% - 34px);
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+
+    .log-json-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px;
+    }
+
+    .log-json-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .log-json-item:hover {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .log-json-entry {
+      margin: 0;
+      padding: 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .log-readable-entry {
+      margin: 0;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      color: var(--text);
+      background: #fafbfc;
+      padding: 14px;
+      border-radius: 8px;
+      border-left: 4px solid var(--blue);
+    }
+
+    .log-separator {
+      color: #cbd5e1;
+      font-weight: 300;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      display: block;
+    }
+
+    .log-timestamp {
+      color: #64748b;
+      font-weight: 600;
+      font-size: 11px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .log-step {
+      color: var(--blue);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .log-field-label {
+      color: #15803d;
+      font-weight: 700;
+    }
+
+    .log-field-value {
+      color: var(--text);
+    }
+
+    .log-json-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      word-break: break-word;
+    }
+
+    .log-json-key {
+      font-weight: 700;
+      color: #1e293b;
+      flex: 0 0 auto;
+    }
+
+    .log-json-value {
+      white-space: pre-wrap;
+      word-break: break-word;
+      flex: 1;
+      color: #475569;
+    }
+
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .info { background: rgba(59, 130, 246, 0.15); color: #1e40af; }
+    .warning { background: rgba(245, 158, 11, 0.15); color: #92400e; }
+    .error { background: rgba(239, 68, 68, 0.15); color: #991b1b; }
+    .debug { background: rgba(22, 163, 74, 0.15); color: #15803d; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="panel header">
+      <div>
+        <h1 class="title">VedaMini Chatbot</h1>
+        <div class="small">Main page: <code>templates/index.html</code></div>
+      </div>
+      <div class="header-right">
+        <button id="TrainBtn" class="train">Train All Corpus</button>
+        <div class="status-pill" id="CorpusStatus">Corpus files: --</div>
+      </div>
+    </div>
+
+    <div class="panel toolbar">
+      <div class="field">
+        <label for="QueryInput">Query</label>
+        <textarea id="QueryInput" placeholder="Ask your question"></textarea>
+      </div>
+      <button id="RunBtn" class="primary">Run Pipeline</button>
+      <button id="RefreshLogsBtn">Refresh Logs</button>
+    </div>
+
+    <div class="main" id="MainLayout">
+      <div class="panel resizable-panel" id="ChatPanel">
+        <h2 class="panel-title">Chat</h2>
+        <div class="chat-wrap" id="ChatMessages">
+          <div class="msg-row bot">
+            <div class="msg-bubble">Ready. Click Train to ingest all corpus documents, then ask a question.</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="panel-resize-splitter"
+        id="PanelResizeSplitter"
+        role="separator"
+        aria-label="Resize chat and logs panels"
+        aria-orientation="vertical"
+        tabindex="0"
+        title="Drag to resize panels"
+      ></div>
+
+      <div class="panel resizable-panel" id="LogPanel">
+        <h2 class="panel-title">Logs</h2>
+        <div class="log-wrap">
+          <div id="LogBody" class="log-json-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function EscapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function AddChatMessage(role, text) {
+      const chat = document.getElementById("ChatMessages");
+      const row = document.createElement("div");
+      if (role === "user") {
+        row.className = "msg-row user";
+      } else if (role === "info") {
+        row.className = "msg-row info";
+      } else {
+        row.className = "msg-row bot";
+      }
+      row.innerHTML = `<div class="msg-bubble">${EscapeHtml(text)}</div>`;
+      chat.appendChild(row);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function AddDocumentDescriptionBubbles(documentDescriptions) {
+      (documentDescriptions || []).forEach((item) => {
+        const fileName = item.FileName || item.file_name || "Document";
+        const description = String(item.Description || item.description || "").trim();
+        if (!description) {
+          return;
+        }
+        AddChatMessage("info", `Info: ${fileName}\n${description}`);
+      });
+    }
+
+    function BuildDocumentDescriptionsFromProcessedData(processed) {
+      const descriptions = [];
+      const seenKeys = new Set();
+      const addDescription = (fileName, descriptionText) => {
+        const normalizedName = String(fileName || "Document").trim() || "Document";
+        const normalizedDescription = String(descriptionText || "").trim();
+        if (!normalizedDescription) {
+          return;
+        }
+        const key = `${normalizedName}::${normalizedDescription}`;
+        if (seenKeys.has(key)) {
+          return;
+        }
+        seenKeys.add(key);
+        descriptions.push({ FileName: normalizedName, Description: normalizedDescription });
+      };
+
+      (processed?.DocumentDescriptions || []).forEach((item) => {
+        addDescription(item.FileName || item.file_name, item.Description || item.description);
+      });
+
+      (processed?.Results || []).forEach((item) => {
+        const metadata = item.metadata || {};
+        addDescription(item.file_name || item.FileName, metadata.description || metadata.Description);
+      });
+
+      return descriptions;
+    }
+
+    let IsRefreshingLogs = false;
+    const PanelWidthStorageKey = "VedaMiniMainChatPanelWidthPx";
+    let CurrentChatWidthPx = 0;
+    let IsPanelResizeActive = false;
+
+    function GetFriendlyTimestamp(timestampValue) {
+      const textValue = String(timestampValue || "").trim();
+      if (!textValue) {
+        return "";
+      }
+      const parsed = new Date(textValue);
+      if (Number.isNaN(parsed.getTime())) {
+        return textValue;
+      }
+      return new Intl.DateTimeFormat(undefined, {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(parsed);
+    }
+
+    function GetSafeChatWidth(mainLayout, candidateWidthPx) {
+      const splitterWidth = 10;
+      const minChatWidth = 420;
+      const minLogWidth = 420;
+      const maxChatWidth = Math.max(minChatWidth, mainLayout.clientWidth - minLogWidth - splitterWidth);
+      return Math.max(minChatWidth, Math.min(Math.floor(candidateWidthPx), maxChatWidth));
+    }
+
+    function ApplyMainLayoutWidth(chatWidthPx, shouldPersist = true) {
+      const mainLayout = document.getElementById("MainLayout");
+      if (!mainLayout) {
+        return;
+      }
+      const safeChatWidth = GetSafeChatWidth(mainLayout, chatWidthPx);
+      CurrentChatWidthPx = safeChatWidth;
+      mainLayout.style.gridTemplateColumns = `${safeChatWidth}px 10px minmax(420px, 1fr)`;
+      if (shouldPersist) {
+        try {
+          localStorage.setItem(PanelWidthStorageKey, String(safeChatWidth));
+        } catch (error) {
+          console.warn("Could not persist panel width", error);
+        }
+      }
+    }
+
+    function InitializeResizablePanels() {
+      const mainLayout = document.getElementById("MainLayout");
+      const panelResizeSplitter = document.getElementById("PanelResizeSplitter");
+      if (!mainLayout || !panelResizeSplitter) {
+        return;
+      }
+
+      let storedWidth = 0;
+      try {
+        storedWidth = Number(localStorage.getItem(PanelWidthStorageKey) || 0);
+      } catch (error) {
+        storedWidth = 0;
+      }
+      if (storedWidth > 0) {
+        ApplyMainLayoutWidth(storedWidth, false);
+      } else {
+        ApplyMainLayoutWidth(mainLayout.clientWidth * 0.62, false);
+      }
+
+      const StopResize = () => {
+        if (!IsPanelResizeActive) {
+          return;
+        }
+        IsPanelResizeActive = false;
+        document.body.classList.remove("resizing-panels");
+        try {
+          localStorage.setItem(PanelWidthStorageKey, String(CurrentChatWidthPx));
+        } catch (error) {
+          console.warn("Could not persist panel width", error);
+        }
+      };
+
+      const HandlePointerMove = (event) => {
+        if (!IsPanelResizeActive) {
+          return;
+        }
+        const mainBounds = mainLayout.getBoundingClientRect();
+        const nextWidth = event.clientX - mainBounds.left;
+        ApplyMainLayoutWidth(nextWidth, false);
+      };
+
+      panelResizeSplitter.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        IsPanelResizeActive = true;
+        document.body.classList.add("resizing-panels");
+        panelResizeSplitter.setPointerCapture(event.pointerId);
+      });
+
+      window.addEventListener("pointermove", HandlePointerMove);
+      window.addEventListener("pointerup", StopResize);
+      window.addEventListener("pointercancel", StopResize);
+
+      panelResizeSplitter.addEventListener("keydown", (event) => {
+        const stepPx = 24;
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          ApplyMainLayoutWidth(CurrentChatWidthPx - stepPx);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          ApplyMainLayoutWidth(CurrentChatWidthPx + stepPx);
+        }
+      });
+
+      panelResizeSplitter.addEventListener("dblclick", () => {
+        ApplyMainLayoutWidth(mainLayout.clientWidth * 0.62);
+      });
+
+      window.addEventListener("resize", () => {
+        if (!mainLayout.clientWidth) {
+          return;
+        }
+        ApplyMainLayoutWidth(CurrentChatWidthPx || mainLayout.clientWidth * 0.62, false);
+      });
+    }
+
+    function FormatReadableLogContent(content) {
+      const lines = content.split('\n');
+      let formatted = '';
+      
+      lines.forEach((line) => {
+        // Separator lines
+        if (line.startsWith('====')) {
+          formatted += `<span class="log-separator">${EscapeHtml(line)}</span>\n`;
+        }
+        // Timestamp lines (date format detection)
+        else if (line.match(/^\d{1,2}\s+\w+\s+\d{4}\s+\d{1,2}:\d{2}:\d{2}\s+[AP]M$/)) {
+          formatted += `<span class="log-timestamp">${EscapeHtml(line)}</span>\n`;
+        }
+        // Step lines
+        else if (line.startsWith('Step:')) {
+          formatted += `<span class="log-step">${EscapeHtml(line)}</span>\n`;
+        }
+        // Field labels (Pattern: "Label: value")
+        else if (line.match(/^[A-Za-z\s]+:/)) {
+          const colonIndex = line.indexOf(':');
+          const label = line.substring(0, colonIndex + 1);
+          const value = line.substring(colonIndex + 1);
+          formatted += `<span class="log-field-label">${EscapeHtml(label)}</span><span class="log-field-value">${EscapeHtml(value)}</span>\n`;
+        }
+        // Regular lines
+        else {
+          formatted += `<span class="log-field-value">${EscapeHtml(line)}</span>\n`;
+        }
+      });
+      
+      return formatted;
+    }
+
+    function RenderLogs(logs, options = {}) {
+      const body = document.getElementById("LogBody");
+      const LogWrap = body.parentElement;
+      const ForceTop = Boolean(options.ForceTop);
+      const KeepUserPosition = options.KeepUserPosition !== false;
+      const PreviousScrollTop = LogWrap ? LogWrap.scrollTop : 0;
+      const PreviousScrollHeight = LogWrap ? LogWrap.scrollHeight : 0;
+      const WasNearTop = PreviousScrollTop <= 24;
+      body.innerHTML = "";
+
+      (logs || []).forEach((log) => {
+        const LogItem = document.createElement("div");
+        LogItem.className = "log-json-item";
+        
+        // If log has Content property (from ReadableLog), display as formatted text
+        if (log.Content) {
+          const LogEntry = document.createElement("div");
+          LogEntry.className = "log-readable-entry";
+          LogEntry.innerHTML = FormatReadableLogContent(log.Content);
+          LogItem.appendChild(LogEntry);
+        } else {
+          // Original JSON format display
+          const FormatLogValue = (Value) => {
+            if (Value === undefined || Value === null) {
+              return "";
+            }
+            if (typeof Value === "object") {
+              return JSON.stringify(Value);
+            }
+            return String(Value);
+          };
+          
+          const LogLabelValueEntry = {
+            FriendlyTimestamp: GetFriendlyTimestamp(log.Timestamp),
+            ...log
+          };
+          const LogEntry = document.createElement("div");
+          LogEntry.className = "log-json-entry";
+          Object.entries(LogLabelValueEntry).forEach(([Label, Value]) => {
+            const LogLine = document.createElement("div");
+            LogLine.className = "log-json-line";
+            const KeySpan = document.createElement("span");
+            KeySpan.className = "log-json-key";
+            KeySpan.textContent = `${Label}:`;
+            const ValueSpan = document.createElement("span");
+            ValueSpan.className = "log-json-value";
+            ValueSpan.textContent = FormatLogValue(Value);
+            LogLine.appendChild(KeySpan);
+            LogLine.appendChild(ValueSpan);
+            LogEntry.appendChild(LogLine);
+          });
+          LogItem.appendChild(LogEntry);
+        }
+        
+        body.appendChild(LogItem);
+      });
+
+      if (!LogWrap) {
+        return;
+      }
+      if (ForceTop || !KeepUserPosition || WasNearTop) {
+        LogWrap.scrollTop = 0;
+        return;
+      }
+
+      // Keep the same visible old logs when new entries are prepended at top.
+      const NewScrollHeight = LogWrap.scrollHeight;
+      const HeightDelta = Math.max(0, NewScrollHeight - PreviousScrollHeight);
+      LogWrap.scrollTop = PreviousScrollTop + HeightDelta;
+    }
+
+    async function RefreshLogs(options = {}) {
+      if (IsRefreshingLogs) {
+        return;
+      }
+      IsRefreshingLogs = true;
+
+      const isManual = Boolean(options.IsManual);
+      const refreshButton = document.getElementById("RefreshLogsBtn");
+      const originalButtonText = refreshButton ? refreshButton.textContent : "";
+
+      if (isManual && refreshButton) {
+        refreshButton.disabled = true;
+        refreshButton.textContent = "Refreshing...";
+      }
+
+      try {
+        const response = await fetch(`/Api/ReadableLog?limit=50&_=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const payload = await response.json();
+        RenderLogs(payload.Data || [], {
+          ForceTop: isManual,
+          KeepUserPosition: !isManual
+        });
+      } catch (error) {
+        console.error("Failed to refresh logs", error);
+        if (isManual) {
+          AddChatMessage("bot", "Could not refresh logs right now. Please try again.");
+        }
+      } finally {
+        IsRefreshingLogs = false;
+        if (isManual && refreshButton) {
+          refreshButton.disabled = false;
+          refreshButton.textContent = originalButtonText || "Refresh Logs";
+        }
+      }
+    }
+
+    async function RefreshCorpusStatus() {
+      const response = await fetch("/Api/ListCorpusDocuments");
+      const payload = await response.json();
+      const count = payload.Total || 0;
+      document.getElementById("CorpusStatus").textContent = `Corpus files: ${count}`;
+    }
+
+    async function TrainCorpus() {
+      const trainButton = document.getElementById("TrainBtn");
+      trainButton.disabled = true;
+      const originalLabel = trainButton.textContent;
+      trainButton.textContent = "Training...";
+      AddChatMessage("bot", "Training started...");
+      try {
+        const response = await fetch("/Api/TrainCorpus", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({})
+        });
+        const payload = await response.json();
+        const processed = payload.ProcessedData || {};
+        const resetCorpus = payload.ResetCorpus || {};
+        AddDocumentDescriptionBubbles(BuildDocumentDescriptionsFromProcessedData(processed));
+        AddChatMessage(
+          "bot",
+          `Old corpus deleted: ${resetCorpus.DeletedCount || 0}\nTraining completed.\nSuccess: ${processed.SuccessCount || 0}\nErrors: ${processed.ErrorCount || 0}`
+        );
+        await RefreshCorpusStatus();
+        await RefreshLogs({ IsManual: false });
+      } catch (error) {
+        console.error("Training failed", error);
+        AddChatMessage("bot", "Training failed. Please check logs and try again.");
+      } finally {
+        trainButton.disabled = false;
+        trainButton.textContent = originalLabel;
+      }
+    }
+
+    async function GetResponse() {
+      const query = document.getElementById("QueryInput").value.trim();
+      if (!query) {
+        alert("Query is required.");
+        return;
+      }
+
+      AddChatMessage("user", query);
+
+      const body = {
+        Query: query
+      };
+
+      const response = await fetch("/GetResponse", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const payload = await response.json();
+      const processed = payload.ProcessedData || {};
+      AddDocumentDescriptionBubbles(BuildDocumentDescriptionsFromProcessedData(processed));
+      AddChatMessage("bot", payload.Response || "No response.");
+
+      await RefreshCorpusStatus();
+      await RefreshLogs({ IsManual: false });
+      document.getElementById("QueryInput").value = "";
+    }
+
+    document.getElementById("TrainBtn").addEventListener("click", TrainCorpus);
+    document.getElementById("RunBtn").addEventListener("click", GetResponse);
+    document.getElementById("RefreshLogsBtn").addEventListener("click", () => {
+      RefreshLogs({ IsManual: true, ShouldClear: false });
+    });
+    document.getElementById("QueryInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        GetResponse();
+      }
+    });
+
+    InitializeResizablePanels();
+    RefreshCorpusStatus();
+    RefreshLogs();
+    setInterval(() => {
+      RefreshLogs();
+    }, 5000);
+  </script>
+</body>
+</html>

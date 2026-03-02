@@ -1,0 +1,50 @@
+Product Identification and Classification
+LUXEON Altilon SMD 1x2 is a high-power white LED designed for automotive exterior lighting applications. It is manufactured by Lumileds and documented under datasheet DS397. The device belongs to the Gen 8 Altilon family and is built in a 1x2 die configuration, meaning two LED dies are integrated within a single surface-mount package. The product is qualified to AEC-Q102 standards, making it suitable for automotive environments that demand high reliability, thermal stability, and electrical robustness.
+The device complies with RoHS and REACH environmental regulations and is intended for use in regulated automotive lighting systems where color consistency, optical performance, and long operational life are required.
+________________________________________
+Internal Construction and Materials
+The LED is based on InGaN semiconductor die technology combined with Lumiramic© ceramic phosphor for white light generation. The dies are mounted on an Aluminum Nitride (AlN) ceramic substrate, chosen for its excellent thermal conductivity. A dedicated thermal solder pad is provided on the bottom of the package to enable efficient heat transfer into the PCB.
+An integrated TVS diode is included inside the package to provide electrostatic discharge protection during handling and operation. The overall construction is designed to maintain optical stability, electrical reliability, and mechanical robustness under automotive temperature and vibration conditions.
+________________________________________
+Test Methodology and Binning Conditions
+All electrical, optical, and color binning for LUXEON Altilon SMD 1x2 is performed using monopulse testing. In this method, the LED is driven with a 1 millisecond pulse at a test current of 1000 mA. Importantly, testing is conducted at a junction temperature of 85°C rather than room temperature. This ensures that the binned performance closely matches real operating conditions inside automotive lighting systems.
+This hot-binning approach improves consistency between specified performance and actual in-vehicle behavior, particularly for brightness, color point, and forward voltage.
+________________________________________
+Part Number Structure and Meaning
+Each product variant is identified using a structured part number that encodes key electrical and optical characteristics. The part number specifies the correlated color temperature, number of dies, test current, test temperature, product generation, and minimum guaranteed luminous flux.
+For example, a part number containing “5850” indicates a cool white LED with a nominal color temperature of 5850 K, while a flux code such as “0760” represents a minimum total luminous flux of 760 lumens. This structure allows precise identification and traceability of performance characteristics without ambiguity.
+________________________________________
+Luminous Flux Characteristics
+The total light output of the LED is defined using luminous flux bins. Because the device contains two dies, the total luminous flux is measured as the combined output of both dies rather than per-die output. Standard flux bins range from approximately 680 lumens up to 820 lumens, depending on the selected bin.
+Flux measurements are subject to a manufacturing tolerance of ±6.5%. The 1x2 configuration allows for fine flux bin granularity, with typical increments of 20 lumens between bins, enabling tighter control over system-level brightness matching.
+________________________________________
+Optical Performance
+The LED produces cool white light with correlated color temperatures spanning approximately 5180 K to 6680 K, depending on the selected color bin. The typical viewing angle is 120 degrees, while 90% of the total luminous flux is captured within a 140-degree angle. This wide and symmetrical radiation pattern supports efficient coupling into automotive optics such as reflectors and projection lenses.
+Optical performance is characterized across temperature, drive current, and viewing angle to ensure predictable behavior in real operating conditions. Color uniformity is maintained within defined automotive standards.
+________________________________________
+Electrical Characteristics
+At the binning condition of 1000 mA and 85°C, the forward voltage of the device typically measures around 6.19 V. Across production, the forward voltage range spans from 5.80 V to 6.70 V, with a measurement tolerance of ±0.06 V. The forward voltage distribution is narrow, which simplifies power supply and driver design in automotive systems.
+The device is designed to support high current operation while maintaining electrical stability across its rated temperature range.
+________________________________________
+Thermal Performance
+Thermal performance is a key design aspect of the LUXEON Altilon SMD 1x2. The junction-to-case thermal resistance is approximately 2.0 K/W typical when calculated electrically, and approximately 3.2 K/W when calculated using real thermal dissipation that accounts for emitted light. These low thermal resistance values allow efficient heat extraction from the LED junction when mounted on an appropriately designed PCB.
+Thermal measurements are performed at the binning current and a case temperature of 25°C, providing a consistent reference for system thermal modeling.
+________________________________________
+Operating Limits and Absolute Ratings
+The LED is specified for continuous forward currents from 50 mA up to 1500 mA. For pulsed operation, peak currents of up to 2500 mA are permitted within defined pulse handling limits. The maximum allowable junction temperature is 150°C for continuous operation, with short-term excursions up to 180°C permitted for limited durations.
+The operating case temperature range spans from –40°C to +135°C, supporting use in harsh automotive environments. The device is not designed to operate under reverse bias conditions. Proper current derating is required to ensure junction temperatures remain within specified limits.
+________________________________________
+ESD and Reliability Characteristics
+Electrostatic discharge robustness is provided through an integrated TVS diode. The device is rated to withstand ±8 kV under the Human Body Model and ±2 kV under the Charged Device Model. These ratings support safe handling during manufacturing and assembly, as well as long-term reliability in the field.
+________________________________________
+Color Stability and Binning
+Color performance is defined and controlled using CIE 1931 x,y color coordinates. Standard color bins include H2, H3, HC, and H5, with typical correlated color temperatures ranging from approximately 5500 K to 6250 K. Optional color bins are available upon request.
+Color coordinate measurements are maintained within a tolerance of ±0.005 in both x and y dimensions. Color shift behavior is characterized as a function of temperature, forward current, and viewing angle to support accurate optical system design.
+________________________________________
+Mechanical Characteristics and Packaging
+The LED is supplied in a ceramic surface-mount package with precisely defined mechanical dimensions specified in millimeters. The package weight is approximately 26 mg. Drawings provided in the datasheet are reference only and not to scale.
+The device has a JEDEC Moisture Sensitivity Level of MSL 1, meaning it has unlimited floor life under standard storage conditions of up to 30°C and 85% relative humidity.
+________________________________________
+Packaging, Labeling, and Traceability
+LUXEON Altilon SMD 1x2 LEDs are shipped on reels in moisture barrier bags suitable for automated assembly processes. Product labels include the Lumileds part number, luminous flux bin, color bin, forward voltage bin, manufacturing date code, lot number, and country of origin. This information ensures full traceability across the manufacturing and supply chain.
+

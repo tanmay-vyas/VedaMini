@@ -1,0 +1,183 @@
+1. Overview
+The DomiLED AlInGaP DDx-xJS series is a family of high-brightness surface-mount LEDs (SMD) designed for cross-industry applications requiring compact size, durability, and high luminous efficiency.
+Technology: AlInGaP (Aluminum Indium Gallium Phosphide)
+Package Type: SMD LED
+Manufacturer: DOMINANT Opto Technologies
+Revision: V24.01 (20.04.2022)
+2. Key Features
+High brightness output
+Wide viewing angle: 120°
+Compact size: 3.2 × 2.8 × 1.8 mm
+Moisture sensitivity: JEDEC Level 2
+Compatible with IR reflow soldering
+RoHS compliant (environmentally friendly)
+Automotive qualified: AEC-Q102
+Corrosion tested
+3. Applications
+Automotive
+Dashboard lighting
+Switch illumination
+Climate control indicators
+Telematics
+Consumer Electronics
+LCD backlighting (TV, PDA)
+Mobile phone indicators
+Industrial
+White goods (ovens, microwaves)
+Display
+Full-color video displays / signboards
+4. Product Variants (Part Numbers & Colors)
+Each part number corresponds to a specific wavelength (color).
+Part Code	Color	Peak Wavelength
+DDH	Hyper Red	~640 nm
+DDS	Super Red	~632 nm
+DDR	Red	~625 nm
+DDA	Amber	~615 nm
+DDO	Orange	~605 nm
+DDY	Yellow	~587 nm
+DDG	Green	~572 nm
+DDP	Pure Green	~560 nm
+Viewing angle: 120° (all variants)
+Multiple binning options available
+5. Optical Characteristics (at Tj = 25°C)
+Luminous Intensity @ 20 mA
+Range: 11.2 mcd → 715 mcd
+Depends on color and bin
+Typical ranges:
+Low brightness: ~11.2 mcd
+Medium: 45 – 180 mcd
+High brightness: up to 715 mcd
+6. Absolute Maximum Ratings
+Parameter	Value
+DC Forward Current	30 mA
+Peak Pulse Current	1000 mA
+Reverse Voltage	12 V
+ESD Threshold	2 kV
+Junction Temperature	125°C
+Operating Temp	-40 to +110°C
+Storage Temp	-40 to +110°C
+Power Dissipation	75 mW
+Thermal Resistance (J-A)	500 K/W
+Thermal Resistance (J-S)	250 K/W
+7. Electrical Characteristics (Tj = 25°C)
+Forward Voltage (Vf @ 20 mA)
+Variant	Min	Typ
+DDx-CJS	1.9 V	2.3 V
+DDx-SJS	1.8 V	2.3 V
+DDx-TJS	2.1 V	2.6 V
+Reverse Voltage
+~12 V @ 10 µA
+8. Wavelength Distribution (Color Binning)
+Each color is divided into wavelength bins.
+Example ranges:
+Color	Range (nm)
+Hyper Red	636 – 646
+Super Red	625 – 640
+Red	620 – 635
+Amber	610 – 621
+Orange	600 – 612
+Yellow	582 – 594
+Green	564.5 – 576.5
+Pure Green	552.5 – 564.5
+Sub-bins: W, X, Y, Z (for precision color control)
+9. Brightness (Luminous Intensity) Binning
+LEDs are categorized into brightness bins:
+Bin	Range (mcd)
+L1	11.2 – 14
+L2	14 – 18
+M1	18 – 22.4
+M2	22.4 – 28.5
+N1	28.5 – 35.5
+N2	35.5 – 45
+P1	45 – 56
+P2	56 – 71.5
+Q1	71.5 – 90
+Q2	90 – 112.5
+R1	112.5 – 140
+R2	140 – 180
+S1	180 – 224
+S2	224 – 285
+T1	285 – 355
+T2	355 – 450
+U1	450 – 560
+U2	560 – 715
+10. Forward Voltage Binning (Optional)
+Bin	Voltage Range
+01	1.55 – 1.85 V
+02	1.85 – 2.15 V
+03	2.15 – 2.45 V
+04	2.45 – 2.75 V
+11. Optical & Electrical Behavior
+11.1 Forward Current vs Voltage
+Current increases exponentially with voltage
+Typical operating current: 20 mA
+11.2 Luminous Intensity vs Current
+Intensity increases with current
+Normalized to 1 at 20 mA
+11.3 Maximum Current vs Temperature
+Higher temperature → lower allowable current
+Thermal management required
+12. Spectral Characteristics
+Relative Spectral Emission
+Each color has a distinct wavelength peak
+Intensity distribution follows Gaussian-like curve
+Radiation Pattern
+Nearly Lambertian distribution
+Peak intensity at 0°
+Viewing angle: 120°
+13. Temperature Effects
+13.1 Forward Voltage vs Temperature
+Voltage decreases with increasing temperature
+13.2 Luminous Intensity vs Temperature
+Intensity decreases as temperature increases
+13.3 Wavelength Shift vs Temperature
+Wavelength shifts slightly toward longer wavelengths
+13.4 Chromaticity Shift
+Color changes slightly with:
+Temperature
+Forward current
+14. Pulse Operation
+Allowable Forward Current vs Duty Ratio
+Higher peak current allowed at lower duty cycle
+Example condition:
+Pulse width ≤ 10 µs
+Duty cycle ≤ 0.005
+15. Thermal Considerations
+Thermal resistance:
+Junction to ambient: 500 K/W
+Junction to solder point: 250 K/W
+Mounting recommendation:
+PCB pad size ≥ 16 mm²
+Heat dissipation is critical for performance stability
+16. Notes & Design Considerations
+Some parts marked "Not for new design"
+Vf binning is optional and requires special ordering
+Performance values are:
+Specified at Tj = 25°C
+Relative values normalized at rated current
+17. Key Engineering Insights
+1. Current Control is Critical
+LED is current-driven
+Overcurrent can cause failure
+2. Thermal Management
+High temperature reduces:
+Brightness
+Lifespan
+3. Binning Matters
+Color and brightness variation exists
+Must select bins for uniform display
+4. Pulse Driving
+High peak currents possible
+Must respect duty cycle
+18. Final Understanding
+This datasheet defines a versatile LED family optimized for:
+Automotive reliability
+Compact designs
+Multi-color applications
+Moderate to high brightness needs
+It provides:
+Electrical limits
+Optical performance
+Thermal behavior
+Binning system
+→ enabling precise LED selection for production systems.
